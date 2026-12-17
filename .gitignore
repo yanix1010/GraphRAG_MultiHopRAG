@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.part
+/corpus.json
+/MultiHopRAG.json
+/artifacts/*.npy
+/artifacts/*.sha256
+/artifacts/passages.json
+/artifacts/tokenizer/
+/artifacts/*.sqlite
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "recall": 0.9419326241134753,
+    "mrr": 0.9486406619385342,
+    "hit": 1.0,
+    "all_hit": 0.8368794326241135,
+    "exact_fact_recall": 0.380466903073286,
+    "mean_tokens": 403.1017214397496,
+    "max_tokens": 449,
+    "p95_tokens": 449.0,
+    "n": 639,
+    "n_with_parts": 527,
+    "n_using_facet_excerpts": 0
+  },
+  "facet": {
+    "recall": 0.9419326241134753,
+    "mrr": 0.9486406619385342,
+    "hit": 1.0,
+    "all_hit": 0.8368794326241135,
+    "exact_fact_recall": 0.4262706855791962,
+    "mean_tokens": 406.36150234741785,
+    "max_tokens": 449,
+    "p95_tokens": 449.0,
+    "n": 639,
+    "n_with_parts": 527,
+    "n_using_facet_excerpts": 93
+  },
+  "validation": {
+    "recall": 0.9687500000000002,
+    "mrr": 0.9605738993710693,
+    "hit": 1.0,
+    "all_hit": 0.9056603773584906,
+    "exact_fact_recall": 0.44221698113207547,
+    "mean_tokens": 401.63125,
+    "max_tokens": 449,
+    "p95_tokens": 449.0,
+    "n": 480,
+    "n_with_parts": 399,
+    "n_using_facet_excerpts": 57
+  },
+  "policy": {
+    "blend": 0.65,
+    "penalty": 0.0008,
+    "stay_bonus": 0.0,
+    "min_parts": 2
+  },
+  "paired_citation_interval": {
+    "delta": 0.04580378250591017,
+    "ci95": [
+      0.026162387786140058,
+      0.06600533274307384
+    ]
+  },
+  "by_type": {
+    "comparison_query": {
+      "n": 214,
+      "baseline": 0.4034267912772585,
+      "facet": 0.4797507788161993
+    },
+    "inference_query": {
+      "n": 204,
+      "baseline": 0.41544117647058837,
+      "facet": 0.4481209150326799
+    },
+    "temporal_query": {
+      "n": 146,
+      "baseline": 0.2979452054794521,
+      "facet": 0.3173515981735161
+    }
+  }
+}

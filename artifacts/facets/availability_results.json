@@ -1,0 +1,29 @@
+{
+  "n": 639,
+  "eligible": 6,
+  "changed": 4,
+  "article_recall": 0.9419326241134753,
+  "baseline_exact_fact_recall": 0.4262706855791962,
+  "exact_fact_recall": 0.4236111111111111,
+  "paired_exact_fact": {
+    "delta": -0.0026595744680851063,
+    "ci95": [
+      -0.009317253421303575,
+      0.0
+    ]
+  },
+  "baseline_mean_tokens": 406.36150234741785,
+  "mean_tokens": 406.38341158059467,
+  "max_tokens": 449,
+  "within_cap": 639,
+  "case_189": {
+    "id": 189,
+    "articles": "169 354 524 170 213 50",
+    "baseline_tokens": 314,
+    "tokens": 305,
+    "baseline_exact_fact_recall": 1.0,
+    "exact_fact_recall": 0.5,
+    "eligible": true,
+    "replaced_articles": "354"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 1099,
+  "model": "bonsai2-27b",
+  "reference": "Amazon",
+  "format": "publisher_index",
+  "instruction": "Answer directly from excerpts, then cite [article IDs]. If unsupported, say Insufficient information.",
+  "wordpiece_tokens": 425,
+  "provider_usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 458,
+    "total_tokens": 468,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "answer": "Amazon [2, 521]",
+  "cited_article_ids": [
+    2,
+    521
+  ],
+  "citations_outside_context": [],
+  "citations": [
+    {
+      "id": 2,
+      "title": "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case",
+      "url": "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html"
+    },
+    {
+      "id": 521,
+      "title": "Here are the best Kindle deals right now",
+      "url": "https://www.theverge.com/21539047/best-amazon-kindle-deals"
+    }
+  ]
+}

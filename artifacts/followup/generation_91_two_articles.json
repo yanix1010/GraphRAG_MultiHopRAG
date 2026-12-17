@@ -1,0 +1,31 @@
+{
+  "example_id": 91,
+  "question": "Does the Polygon Diablo 4 guide for Sorcerer builds in season 2 provide simplified versions of the builds in a similar manner to how the Polygon Diablo 4 guide for Barbarian builds does for the same season?",
+  "reference": "Yes",
+  "method": "learned_graph",
+  "budget_wordpiece": 450,
+  "model": "bonsai2-27b",
+  "packed_prompt_wordpiece": 214,
+  "max_articles": 2,
+  "concise": true,
+  "gate_probability": 8.190802350287734e-05,
+  "llm_called": true,
+  "article_ids": [
+    123,
+    122
+  ],
+  "answer": "Yes, both guides state that they have \"gathered and simplified\" the best builds for season 2 and linked out to more detailed versions [123][122].",
+  "cited_article_ids": [
+    122,
+    123
+  ],
+  "citations_outside_context": [],
+  "provider_usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 263,
+    "total_tokens": 301,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

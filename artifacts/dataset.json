@@ -1,0 +1,15 @@
+{
+  "revision": "71ac0d0",
+  "sha256": {
+    "corpus.json": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f",
+    "MultiHopRAG.json": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+  },
+  "articles": 609,
+  "questions": 2556,
+  "passages": 10860,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "embedding_index_tokens": 1940677,
+  "embedding_tokenizer": "MiniLM WordPiece",
+  "graph_index_llm_tokens": 0
+}

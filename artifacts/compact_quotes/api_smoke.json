@@ -1,0 +1,163 @@
+{
+  "model": "bonsai2-27b",
+  "cases": [
+    {
+      "id": 189,
+      "question_type": "temporal_query",
+      "question": "After the Polygon report on the Steam Deck hardware updates published at 18:00:00 on November 9, 2023, and the Engadget review of the Steam Deck OLED published at 18:00:38 on the same day, was there agreement between Polygon and Engadget on the immediate availability of the Steam Deck OLED units from Valve?",
+      "reference": "Yes",
+      "articles": [
+        169,
+        354,
+        524,
+        170,
+        213,
+        50
+      ],
+      "gold_urls": [
+        "https://www.engadget.com/steam-deck-oled-review-its-just-better-180038030.html?src=rss",
+        "https://www.polygon.com/reviews/23950861/steam-deck-oled-review-valve-handheld-gaming"
+      ],
+      "runs": [
+        {
+          "format": "original",
+          "wordpiece_tokens": 317,
+          "provider_usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 395,
+            "total_tokens": 519,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "answer": "Based on the provided excerpts, there is insufficient information to determine if Polygon and Engadget agreed on the immediate availability of the Steam Deck OLED units from Valve.\n\nWhile [354] (Polygon) discusses hardware improvements but does not mention release dates or stock availability in the excerpt, [169] and [524] (Engadget) state that the device will go on sale/available to order on November 16th at 1pm ET. However, there is no corresponding excerpt from Polygon discussing the specific release date or immediate availability of units to compare against Engadget's claims.",
+          "cited_article_ids": [
+            169,
+            354,
+            524
+          ],
+          "citations_outside_context": [],
+          "citations": [
+            {
+              "id": 169,
+              "title": "Steam Deck OLED review: It's just better",
+              "url": "https://www.engadget.com/steam-deck-oled-review-its-just-better-180038030.html?src=rss"
+            },
+            {
+              "id": 354,
+              "title": "The Steam Deck OLED improves much more than its screen",
+              "url": "https://www.polygon.com/reviews/23950861/steam-deck-oled-review-valve-handheld-gaming"
+            },
+            {
+              "id": 524,
+              "title": "The Steam Deck OLED arrives November 16 with an improved screen and longer battery life",
+              "url": "https://www.engadget.com/the-steam-deck-oled-arrives-november-16-with-an-improved-screen-and-longer-battery-life-180032945.html?src=rss"
+            }
+          ]
+        },
+        {
+          "format": "inline",
+          "wordpiece_tokens": 301,
+          "provider_usage": {
+            "completion_tokens": 146,
+            "prompt_tokens": 373,
+            "total_tokens": 519,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "answer": "Based on the provided excerpts:\n\n**Polygon [354]** discusses hardware updates and improvements but does not state whether units are immediately available or when they will go on sale.\n\n**Engadget [169]** states that \"Valve has units ready to ship\" for the November 16th launch.\n**Engadget [524]** states that \"Valve expects units to begin shipping as soon as orders start to roll in.\"\n\nThere is no excerpt from Polygon regarding the immediate availability or shipping status of the Steam Deck OLED units. Therefore, it is impossible to determine if there was agreement between the two outlets on this specific point using only the provided text.\n\n**Insufficient information.**",
+          "cited_article_ids": [
+            169,
+            354,
+            524
+          ],
+          "citations_outside_context": [],
+          "citations": [
+            {
+              "id": 169,
+              "title": "Steam Deck OLED review: It's just better",
+              "url": "https://www.engadget.com/steam-deck-oled-review-its-just-better-180038030.html?src=rss"
+            },
+            {
+              "id": 354,
+              "title": "The Steam Deck OLED improves much more than its screen",
+              "url": "https://www.polygon.com/reviews/23950861/steam-deck-oled-review-valve-handheld-gaming"
+            },
+            {
+              "id": 524,
+              "title": "The Steam Deck OLED arrives November 16 with an improved screen and longer battery life",
+              "url": "https://www.engadget.com/the-steam-deck-oled-arrives-november-16-with-an-improved-screen-and-longer-battery-life-180032945.html?src=rss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1099,
+      "question_type": "inference_query",
+      "question": "Which company, known for its Kindle lineup that has led the e-reader market for years according to The Verge, also provides a platform described by sellers in a Cnbc | World Business News Leader report as offering a life-changing opportunity?",
+      "reference": "Amazon",
+      "articles": [
+        2,
+        521,
+        536,
+        215,
+        424,
+        385
+      ],
+      "gold_urls": [
+        "https://www.theverge.com/21539047/best-amazon-kindle-deals",
+        "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html"
+      ],
+      "runs": [
+        {
+          "format": "original",
+          "wordpiece_tokens": 431,
+          "provider_usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 454,
+            "total_tokens": 524,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "answer": "Based on the provided excerpts, **Amazon** is the company that fits both descriptions.\n\n1.  According to [521], Amazon is described as having \"dominated the space for years with its ever-expanding Kindle lineup.\"\n2.  According to [2], sellers describe selling on Amazon as a \"life-changing opportunity.\"",
+          "cited_article_ids": [
+            2,
+            521
+          ],
+          "citations_outside_context": [],
+          "citations": [
+            {
+              "id": 2,
+              "title": "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case",
+              "url": "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html"
+            },
+            {
+              "id": 521,
+              "title": "Here are the best Kindle deals right now",
+              "url": "https://www.theverge.com/21539047/best-amazon-kindle-deals"
+            }
+          ]
+        },
+        {
+          "format": "publisher_index",
+          "wordpiece_tokens": 422,
+          "provider_usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 456,
+            "total_tokens": 458,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "answer": "Amazon",
+          "cited_article_ids": [],
+          "citations_outside_context": [],
+          "citations": []
+        }
+      ]
+    }
+  ]
+}

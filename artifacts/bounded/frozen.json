@@ -1,0 +1,29 @@
+{
+  "bounded_economy": {
+    "budget": 365,
+    "head": 56,
+    "tail": 32,
+    "head_count": 2,
+    "threshold": 0.82,
+    "floor": 4,
+    "extra": 0
+  },
+  "bounded_coverage": {
+    "budget": 450,
+    "head": 56,
+    "tail": 32,
+    "head_count": 2,
+    "threshold": 0.55,
+    "floor": 6,
+    "extra": 1
+  },
+  "bounded_both": {
+    "budget": 410,
+    "head": 56,
+    "tail": 32,
+    "head_count": 2,
+    "threshold": 0.7,
+    "floor": 4,
+    "extra": 0
+  }
+}

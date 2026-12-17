@@ -1,0 +1,34 @@
+{
+  "id": 1099,
+  "model": "bonsai2-27b",
+  "reference": "Amazon",
+  "format": "publisher_index",
+  "instruction": "Use excerpts only. Answer with [article IDs] as citations. If unsupported, say Insufficient information.",
+  "wordpiece_tokens": 426,
+  "provider_usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 460,
+    "total_tokens": 523,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "answer": "The company known for its Kindle lineup that has led the e-reader market for years according to The Verge [521] also provides a platform described by sellers in a Cnbc | World Business News Leader report as offering a life-changing opportunity [2].\n\n[2, 521]",
+  "cited_article_ids": [
+    2,
+    521
+  ],
+  "citations_outside_context": [],
+  "citations": [
+    {
+      "id": 2,
+      "title": "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case",
+      "url": "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html"
+    },
+    {
+      "id": 521,
+      "title": "Here are the best Kindle deals right now",
+      "url": "https://www.theverge.com/21539047/best-amazon-kindle-deals"
+    }
+  ]
+}

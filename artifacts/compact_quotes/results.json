@@ -1,0 +1,35 @@
+{
+  "before": {
+    "recall": 0.9419326241134753,
+    "mrr": 0.9486406619385342,
+    "hit": 1.0,
+    "all_hit": 0.8368794326241135,
+    "exact_fact_recall": 0.380466903073286,
+    "mean_tokens": 410.15492957746477,
+    "p95_tokens": 450.0,
+    "max_tokens": 450,
+    "n": 639,
+    "n_answerable": 564,
+    "excerpt_types": {
+      "bounded": 1424,
+      "sentence": 2372,
+      "legacy": 599,
+      "short_window": 68
+    }
+  },
+  "after": {
+    "n": 639,
+    "recall": 0.9419326241134753,
+    "mean_tokens": 403.1017214397496,
+    "p95_tokens": 449.0,
+    "max_tokens": 449,
+    "exact_fact_recall": 0.380466903073286,
+    "format_counts": {
+      "publisher_index": 98,
+      "inline": 539,
+      "metadata_index": 2
+    },
+    "queries_with_savings": 639,
+    "queries_with_quote_metric_change": 0
+  }
+}
