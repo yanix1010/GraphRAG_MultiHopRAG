@@ -17,7 +17,7 @@ from retrieval import canonical
 INK = "#133047"
 MUTED = "#456176"
 TEAL = "#007d78"
-PAPER = "#f6f9fb"
+PAPER = "#ffffff"
 LINE = "#dbe6eb"
 REPORT = ROOT / "output" / "pdf"
 
@@ -49,7 +49,7 @@ def page(number, topic, title, lead):
     paragraph(fig, .862, lead)
     fig.add_artist(plt.Line2D([.086, .914], [.061, .061], color=LINE, transform=fig.transFigure))
     text(fig, .086, .047, "Практическая работа · GraphRAG", 8.5, MUTED)
-    text(fig, .914, .047, f"{number} / 4", 8.5, MUTED, ha="right")
+    text(fig, .914, .047, f"{number} / 5", 8.5, MUTED, ha="right")
     return fig
 
 
@@ -116,7 +116,7 @@ def strengths(results, followup, selected, old):
     delta = followup["against_learned_flat"]
     lo, hi = delta["ci95"]
     savings = 1 - selected["mean_tokens"] / old["mean_tokens"]
-    fig = page(1, "Результаты", "GraphRAG на MultiHop-RAG",
+    fig = page(3, "Результаты", "Результаты поиска",
                "Поиск доказательств в 609 новостных статьях. Новый GraphRAG сравнивается "
                "с векторным поиском и с обученным гибридом на одном сплите.")
     for x, stat, label in ((.085, f"{100 * graph['recall']:.2f}%".replace(".", ","), "Recall@10 · новый GraphRAG"),
@@ -124,7 +124,7 @@ def strengths(results, followup, selected, old):
                            (.665, "−" + pct(savings), "Токены к прежнему GraphRAG")):
         text(fig, x, .776, stat, 25, TEAL, True)
         text(fig, x, .736, label, 8.4)
-    rows = [("Маршрут", "Recall@10", "MRR@10", "Hit@10", "Все@10")]
+    rows = [("Метод", "Recall@10", "MRR@10", "Hit@10", "Все@10")]
     rows += [(name, f"{100 * row['recall']:.2f}%".replace(".", ","), f"{row['mrr']:.4f}",
               pct(row["hit"]), f"{100 * row['all_hit']:.2f}%".replace(".", ","))
              for name, row in all_at_10]
@@ -134,7 +134,7 @@ def strengths(results, followup, selected, old):
               f"Графовые признаки добавили {100 * delta['delta']:+.2f} п.п. Recall@10. "
               f"95%-й парный групповой bootstrap-интервал [{100 * lo:+.2f}; {100 * hi:+.2f}] п.п. "
               "Анализ повторяет прежде использованный контрольный сплит. Основной контекст содержит 94,19% статей и 42,63% точных цитат.")
-    text(fig, .085, .267, "Как читать метрики", 13, bold=True)
+    text(fig, .085, .267, "Определения метрик", 13, bold=True)
     paragraph(fig, .231, "Recall — средняя доля эталонных статей в топ-10. MRR учитывает позицию "
               "первой. Hit требует хотя бы одну статью, «Все» — полный набор. "
               "Метрики рассчитаны до упаковки промпта.", size=9.6)
@@ -144,7 +144,7 @@ def strengths(results, followup, selected, old):
 
 def architecture(results):
     d, g = results["dataset"], results["graph"]
-    fig = page(2, "Архитектура", "Из новостей в граф",
+    fig = page(2, "Архитектура", "Архитектура решения",
                "Индекс графа строится локально по тексту и метаданным публикаций. Разметка вопросов "
                "подключается для настройки порогов и вычисления метрик.")
     y = .775
@@ -153,7 +153,7 @@ def architecture(results):
          "Векторный baseline использует косинусную близость MiniLM. Для новых моделей один пул "
          "кандидатов строится по векторам, BM25, издателю и дате."),
         ("Статья → сущность → статья", "SQLite хранит статьи, сущности, издателей, даты и рубрики. "
-         "Локальные правила выделяют и нормализуют упоминания. Связи через общие сущности взвешены "
+         "Регулярные выражения и эвристики выделяют упоминания в 2–70 статьях. Связи взвешены "
          "по IDF. Для графового шага оставлено до 20 соседей статьи."),
         ("Два ранжировщика", "Обе версии используют градиентный бустинг, MiniLM, BM25 и совпадения "
          "заголовков, издателей, дат и времени. Версия GraphRAG получает дополнительные признаки "
@@ -179,7 +179,7 @@ def architecture(results):
 
 
 def cost(points, selected, stages):
-    fig = page(3, "Стоимость", "Фронты Парето",
+    fig = page(4, "Оптимизация", "Оптимизация контекста",
                "Точки показывают проверенные способы собрать контекст. Для каждого показателя "
                "построен свой фронт по среднему числу токенов.")
     left = fig.add_axes((.12, .49, .35, .29))
@@ -200,40 +200,42 @@ def cost(points, selected, stages):
     return fig
 
 
-def defense(results, availability, example):
+def introduction():
+    fig = page(1, "Постановка задачи", "GraphRAG на MultiHop-RAG",
+               "Технический отчёт по исследованию методов поиска доказательств в новостных публикациях.")
+    sections = [
+        ("1. Цель работы", "Исследовать влияние графовых признаков на полноту поиска доказательств для многошаговых вопросов и сократить объём контекста, передаваемого генеративной модели."),
+        ("2. Данные", "Корпус содержит 609 новостных статей. Из 2 556 вопросов 1 917 отведены на разработку и 639 на контроль. Контроль включает 204 inference, 214 comparison, 146 temporal и 75 null-вопросов."),
+        ("3. Методика сравнения", "Сравниваются векторный baseline, гибрид MiniLM и BM25 и модель с дополнительными графовыми признаками. Обученные модели используют одинаковые пары вопрос–статья и пул кандидатов. Совпадающие полные наборы эталонных URL группируются при разделении данных."),
+        ("4. Критерии оценки", "Recall@10, MRR@10 и Hit@10 рассчитываются до упаковки на 564 вопросах с эталонными статьями. Покрытие статей и точных цитат измеряется также после упаковки. Средний размер промпта учитывает все 639 вопросов; установлен лимит 450 WordPiece."),
+    ]
+    for y, (heading, body) in zip((.775, .625, .465, .285), sections):
+        text(fig, .085, y, heading, 14, bold=True)
+        paragraph(fig, y-.04, body)
+    return fig
+
+
+def conclusion(results, availability, example):
     gate = results["gate"]["test"]
     usage = example["provider_usage"]
-    fig = page(4, "Защита", "Что показать на защите",
-               "Сначала покажите граф и сравнение ранжировщиков. Затем откройте фронты Парето "
-               "и продемонстрируйте ответ со ссылками на источники.")
-    steps = [
-        ("Граф и индексация", "python -B -X utf8 demo.py --graph",
-         "Покажите SQLite, типы узлов и рёбер, путь через общую сущность, pruning до 20 соседей "
-         "и отдельные счётчики токенов графа и MiniLM."),
-        ("Бонус за гибридный поиск", "python -B -X utf8 followup.py --example 1658",
-         "Повторите с --no-graph. В общем сравнении Recall@10 вырос с 95,27% до 96,81%. "
-         "Обе модели используют один пул кандидатов и одинаковый dev-сплит."),
-        ("Ранний отказ", "python -B -X utf8 demo.py --demo null_query",
-         f"Модуль поймал {gate['true_null']} из 75 null-вопросов и ошибочно остановил "
-         f"{gate['false_rejection']} вопросов с ответом. При отказе расход генерации равен нулю."),
-        ("Steam Deck OLED через API", "python -B -X utf8 availability_check.py --example 189 --api",
-         f"Polygon и Engadget указывают 16 ноября. Сохранённый вызов использовал {usage['prompt_tokens']} "
-         f"входных токенов и {usage['completion_tokens']} выходных. Поиск даты продаж меняет "
-         f"{availability['changed']} промпта и показан как отдельный эксперимент."),
+    fig = page(5, "Обсуждение", "Обсуждение и выводы",
+               "Оценка отказа от ответа, пример генерации и ограничения экспериментальной методики.")
+    sections = [
+        ("Обработка вопросов без ответа", f"В отдельном эксперименте ранний отказ выявил {gate['true_null']} из 75 null-вопросов. При этом {gate['false_rejection']} вопросов с ответом были ошибочно отклонены. Отказ исключает вызов генеративной модели, но снижает полноту обслуживания ответимых запросов."),
+        ("Пример генерации", f"В вопросе о Steam Deck OLED источники Polygon и Engadget подтверждают дату начала продаж 16 ноября 2023 года. Сохранённый вызов API использовал {usage['prompt_tokens']} входных и {usage['completion_tokens']} выходных токенов. Поиск даты продаж исследован отдельно: он изменил {availability['changed']} промпта."),
+        ("Ограничения", "Эвристическое извлечение упоминаний не гарантирует точного распознавания сущностей и смысловых отношений. Контрольный сплит использовался повторно при развитии решения. WordPiece не эквивалентен токенизации API. Качество генерации на всём наборе не оценивалось."),
+        ("Заключение", "Графовые признаки повысили Recall@10 относительно обученного гибрида без графа. Отбор выдержек по частям вопроса и компактная упаковка позволили сократить контекст при сохранении высокого покрытия статей. Полученные результаты характеризуют поиск доказательств, а не точность конечных ответов."),
     ]
-    for y, (title, command, note) in zip((.775, .628, .481, .334), steps):
-        text(fig, .085, y, title, 13, bold=True)
-        text(fig, .085, y - .035, command, 9.2, TEAL, fontfamily="monospace")
-        paragraph(fig, y - .066, note, size=9.8)
-    paragraph(fig, .166, "Основной режим выбрали по совместному покрытию статей и цитат при лимите 450. "
-              "Токены API относятся к одному живому примеру. Результаты экспериментов рассчитаны "
-              "на одном повторно использованном контрольном сплите.", size=9.3)
-    for x, label, url in (
-        (.085, "Датасет и лицензия", "https://huggingface.co/datasets/yixuantt/MultiHopRAG"),
-        (.355, "Статья Tang & Yang", "https://arxiv.org/abs/2401.15391"),
-        (.635, "Модель MiniLM", "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"),
+    for y, (heading, body) in zip((.775, .62, .46, .30), sections):
+        text(fig, .085, y, heading, 13, bold=True)
+        paragraph(fig, y-.035, body, size=9.8)
+    text(fig, .085, .145, "Источники", 11, bold=True)
+    for y, label, url in (
+        (.118, "MultiHop-RAG: датасет", "https://huggingface.co/datasets/yixuantt/MultiHopRAG"),
+        (.097, "Tang & Yang: MultiHop-RAG (arXiv:2401.15391)", "https://arxiv.org/abs/2401.15391"),
+        (.076, "Модель all-MiniLM-L6-v2", "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"),
     ):
-        text(fig, x, .109, label, 8.8, TEAL, True, url=url)
+        text(fig, .085, y, label, 8.5, TEAL, url=url)
     return fig
 
 
@@ -311,8 +313,8 @@ def main():
     ]
     REPORT.mkdir(parents=True, exist_ok=True)
     with PdfPages(REPORT / "GraphRAG_MultiHopRAG.pdf", metadata={"Title": "GraphRAG на MultiHop-RAG"}) as pdf:
-        for fig in (strengths(results, followup, selected, old), architecture(results),
-                    cost(points, selected, stages), defense(results, availability, example)):
+        for fig in (introduction(), architecture(results), strengths(results, followup, selected, old),
+                    cost(points, selected, stages), conclusion(results, availability, example)):
             pdf.savefig(fig)
             plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.8), facecolor=PAPER)
